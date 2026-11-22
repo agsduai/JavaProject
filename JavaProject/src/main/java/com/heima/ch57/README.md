@@ -26,6 +26,10 @@
 
 把一段 Java 8 风格的订单代码用 Java 21 特性重构：record 表达值对象、sealed 约束状态、switch 模式匹配替代 if 链、文本块写 SQL、var 简化局部变量、Sequenced Collections 统一首尾操作。
 
+**呼应**
+
+现代语言特性贯穿字节码增强与原生镜像。
+
 **任务**
 1. 把 Order、Money、Address 改成 record，说明 record 的不可变语义与适用边界（什么时候不该用 record）。
 2. 用 sealed interface 定义订单状态，配合 switch 模式匹配穷举所有状态，验证漏写分支时编译报错。
@@ -39,3 +43,8 @@
 - [ ] 代码中不再出现 get(0)、get(size()-1) 这类下标写法。
 
 > 同一道题也写在 [ModernRefactorCase.java](ModernRefactorCase.java) 文件末尾的注释块中，无参考答案；完整笔记见 [第57章-Java21现代语言特性.md](../../../../../../../黑马Java课程笔记/第57章-Java21现代语言特性.md) 的「本章综合练习」一节。
+
+## 本章关联
+- 承接自：第15章 集合、第32章 并发进阶、第50章 虚拟线程
+- 铺垫：第66章 字节码、第72章 原生镜像
+- 呼应：现代语言特性贯穿字节码增强与原生镜像。

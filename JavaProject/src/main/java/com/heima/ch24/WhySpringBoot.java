@@ -13,6 +13,7 @@
  *   - 它不是替代 Spring，而是 Spring 的"脚手架"；底层仍然是 IOC 容器、AOP、MVC。
  *   - 版本策略：`2.x` 对应 JDK 8+，`3.x` 要求 JDK 17+，本项目统一用 JDK 21 + Spring Boot 3.x。
  *   - 易错：`spring-boot-starter-parent` 管的是"依赖版本"，`spring-boot-starter-web` 管的是"功能依赖"，两者职责不同。
+ *   - 关联：承接第22章 Maven、第23章 MyBatis、第19章 反射；为第26章 SpringBoot进阶、第27章 项目实战、第29章 微服务、第53章 SCA、第64章 开放平台铺路。
  * ============================================================
  */
 

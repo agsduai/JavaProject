@@ -11,6 +11,7 @@
 - **坐标**唯一标识一个构件：`groupId`（组织标识，通常域名反写）、`artifactId`（工程名）、`version`（版本号），合称 GAV。
 - 仓库分三级：本地仓库（默认 `~/.m2/repository`）→ 私服（公司内网 Nexus）→ 中央仓库。查找顺序是本地 → 私服 → 中央。
 - 易错：`groupId` 是组织标识不是 Java 包名，`artifactId` 才是工程名；同一个 GAV 在仓库里唯一，不存在"同版本不同内容"的两个 jar。
+- 关联：承接无（本章为新篇起点）；为第23章 MyBatis、第24章 SpringBoot、第26章 SpringBoot进阶、第37章 Docker、第41章 CICD、第79章 研发效能铺路。
 
 **示例代码**
 ```java
@@ -558,6 +559,10 @@ public class ExecutableJar {
 
 把单模块工程改造成多模块 Maven 工程：common 放工具、dao 依赖 common、web 依赖 dao，最后打一个能 java -jar 直接跑的可执行包，并解决一次依赖冲突。
 
+**呼应**
+
+本章开启构建工程新篇，坐标与生命周期贯穿后续框架、镜像与发布。
+
 **任务**
 1. 搭建 parent + 三个子模块的聚合结构，父 pom 用 dependencyManagement 统一版本，子模块只声明依赖不写版本号。
 2. 在 dao 模块引入两个间接依赖不同版本的同一个库，制造依赖冲突，用 mvn dependency:tree 定位并用 exclusions 或 dependencyManagement 解决。
@@ -569,3 +574,8 @@ public class ExecutableJar {
 - [ ] dependency:tree 输出中冲突库只剩一个版本，运行时不出现 NoSuchMethodError。
 - [ ] 可执行 jar 在干净目录下 java -jar 能跑起来，不依赖外部 classpath。
 - [ ] 父 pom 中没有重复声明版本，子模块 pom 里看不到具体版本号。
+
+## 本章关联
+- 承接自：无（本章为新篇起点）
+- 铺垫：第23章 MyBatis、第24章 SpringBoot、第26章 SpringBoot进阶、第37章 Docker、第41章 CICD、第79章 研发效能
+- 呼应：本章开启构建工程新篇，坐标与生命周期贯穿后续框架、镜像与发布。

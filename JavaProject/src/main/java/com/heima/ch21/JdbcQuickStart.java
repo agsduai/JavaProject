@@ -13,6 +13,7 @@
  *   - 驱动类：MySQL 8.x 用 `com.mysql.cj.jdbc.Driver`，5.x 用 `com.mysql.jdbc.Driver`；JDBC 4.0 之后可省略 `Class.forName`。
  *   - 标准步骤：加载驱动 → 获取连接 → 创建 Statement → 执行 SQL → 处理结果 → 释放资源。
  *   - 易错：`Connection`、`Statement`、`ResultSet` 都是稀缺资源，必须关闭；关闭顺序与打开顺序相反。
+ *   - 关联：承接第20章 MySQL、第15章 集合；为第23章 MyBatis、第24章 SpringBoot、第77章 数据库内核铺路。
  * ============================================================
  */
 

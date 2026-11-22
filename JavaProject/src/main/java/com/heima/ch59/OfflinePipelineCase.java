@@ -119,6 +119,7 @@ public class OfflinePipelineCase {
  * ------------------------------------------------------------
  * 【场景】
  * 用 Spark 思想处理订单离线数据：RDD 分区与并行度、惰性求值与 DAG、Shuffle 代价、宽窄依赖与容错、SQL 优化、数据倾斜调优。用纯 JDK 模拟核心机制。
+ * 【呼应】离线计算贯穿数仓、增长与画像。
  * 【任务】
  * 1. 实现一个迷你 RDD：分区、map/filter（窄依赖）、groupByKey（宽依赖触发 Shuffle），打印每个 stage 的划分过程。
  * 2. 对比 map+filter 链式与 groupByKey 的耗时，说明 Shuffle 为什么是性能瓶颈（磁盘 IO + 网络传输 + 排序）。

@@ -24,6 +24,10 @@
 
 用 Spring Boot 搭一个学生服务：分层 Controller/Service/Mapper、统一响应体、参数校验、全局异常处理、Profile 区分环境，最后用 curl 跑通全套接口。
 
+**呼应**
+
+自动装配与内嵌容器贯穿后续微服务、开放平台与实战项目。
+
 **任务**
 1. 搭建工程并实现 REST 接口：GET 列表（分页）、GET 详情、POST 新增、PUT 修改、DELETE 删除，URL 与 HTTP 方法语义正确。
 2. 定义统一响应体 Result<T>（code、message、data），用 @RestControllerAdvice 把参数校验异常、业务异常、未知异常统一转换成对应 code。
@@ -37,3 +41,8 @@
 - [ ] 切换 Profile 后连接的数据源随之变化，控制台启动日志能看到激活的 profile。
 
 > 同一道题也写在 [StudentServiceCase.java](StudentServiceCase.java) 文件末尾的注释块中，无参考答案；完整笔记见 [第24章-SpringBoot入门.md](../../../../../../../黑马Java课程笔记/第24章-SpringBoot入门.md) 的「本章综合练习」一节。
+
+## 本章关联
+- 承接自：第22章 Maven、第23章 MyBatis、第19章 反射
+- 铺垫：第26章 SpringBoot进阶、第27章 项目实战、第29章 微服务、第53章 SCA、第64章 开放平台
+- 呼应：自动装配与内嵌容器贯穿后续微服务、开放平台与实战项目。

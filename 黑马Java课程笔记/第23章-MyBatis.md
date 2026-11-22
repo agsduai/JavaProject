@@ -11,6 +11,7 @@
 - 对比全自动 ORM（如 Hibernate/JPA）：MyBatis 上手快、SQL 可优化，适合互联网项目；JPA 更屏蔽数据库差异，适合领域模型稳定的系统。
 - MyBatis 的核心构成：`SqlSessionFactory`（工厂）、`SqlSession`（会话）、`Mapper`（接口 + SQL 映射）、`Executor`（执行器）。
 - 易错：MyBatis 不是"不用写 SQL"，而是"不用写 JDBC 样板代码"；SQL 依然是你的责任，也是性能调优的主战场。
+- 关联：承接第20章 MySQL、第21章 JDBC、第22章 Maven；为第24章 SpringBoot、第26章 SpringBoot进阶、第77章 数据库内核铺路。
 
 **示例代码**
 ```java
@@ -1315,6 +1316,10 @@ public class StudentMapperCase {
 
 把第 21 章的 JDBC 版本改写成 MyBatis：Mapper 接口 + XML 映射、动态 SQL 多条件查询、resultMap 处理下划线转驼峰、一对一关联查班级，最后验证一级缓存与二级缓存。
 
+**呼应**
+
+用反射/动态代理替代手写 JDBC，为 SpringBoot 数据层与 SQL 调优打底。
+
 **任务**
 1. 搭建 SqlSessionFactory（从 mybatis-config.xml 读取），实现 Mapper 接口与 XML 的对应关系，完成增删改查。
 2. 写动态 SQL 的 findStudents：姓名模糊、年龄区间、班级可选，用 if + where + foreach 组合，参数为空时不影响其他条件。
@@ -1326,3 +1331,8 @@ public class StudentMapperCase {
 - [ ] 动态 SQL 在任意条件组合下都不出现多余 AND 或 WHERE。
 - [ ] 关联查询结果中班级字段完整，不是 null。
 - [ ] 控制台日志能看到一级缓存命中（第二次无 SQL），更新操作后缓存被清空。
+
+## 本章关联
+- 承接自：第20章 MySQL、第21章 JDBC、第22章 Maven
+- 铺垫：第24章 SpringBoot、第26章 SpringBoot进阶、第77章 数据库内核
+- 呼应：用反射/动态代理替代手写 JDBC，为 SpringBoot 数据层与 SQL 调优打底。

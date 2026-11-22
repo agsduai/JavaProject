@@ -26,6 +26,10 @@
 
 跟着一个 HTTP 请求穿过框架：Tomcat 连接器接收 → Spring IOC 找到 Bean → AOP 拦截 → 事务代理 → MyBatis 执行 SQL → 日志框架输出。每一步都要说出「框架在这里做了什么、用了什么设计模式」。
 
+**呼应**
+
+源码精读贯穿字节码与数据库内核。
+
 **任务**
 1. 梳理 Tomcat 的连接器与容器结构：Acceptor、Poller、Worker 各自职责，说明为什么用主从 Reactor。
 2. 梳理 Spring IOC 的启动流程：BeanDefinition 加载 → BeanFactoryPostProcessor → 实例化 → 属性填充 → 初始化 → 后置处理，指出循环依赖在哪个环节被解决。
@@ -39,3 +43,8 @@
 - [ ] 能说明 Netty 的 ByteBuf 与零拷贝在什么场景下真正省了内存拷贝。
 
 > 同一道题也写在 [FrameworkJourney.java](FrameworkJourney.java) 文件末尾的注释块中，无参考答案；完整笔记见 [第60章-开源框架源码精读.md](../../../../../../../黑马Java课程笔记/第60章-开源框架源码精读.md) 的「本章综合练习」一节。
+
+## 本章关联
+- 承接自：第24章 SpringBoot、第30章 JVM、第31章 设计模式、第57章 Java21
+- 铺垫：第66章 字节码、第77章 数据库内核
+- 呼应：源码精读贯穿字节码与数据库内核。

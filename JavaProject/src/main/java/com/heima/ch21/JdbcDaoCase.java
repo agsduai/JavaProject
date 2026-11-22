@@ -242,6 +242,7 @@ class StudentDao {
  * ------------------------------------------------------------
  * 【场景】
  * 用纯 JDBC 写一个学生管理持久层：封装工具类拿连接、用 PreparedStatement 防注入、用 ResultSet 映射实体、用事务保证批量导入要么全成功要么全失败，最后按 DAO 模式收口。
+ * 【呼应】用集合承接 ResultSet，为 MyBatis 自动映射与后续 SQL 调优打底。
  * 【任务】
  * 1. 写 JdbcUtil：静态代码块加载驱动，提供 getConnection / close 方法，连接参数从 Properties 读取而不是硬编码。
  * 2. 实现 StudentDao 的增删改查：insert、deleteById、update、findById、findAll，全部用 PreparedStatement 并正确设置参数。

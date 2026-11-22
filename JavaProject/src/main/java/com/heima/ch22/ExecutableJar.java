@@ -98,6 +98,7 @@ public class ExecutableJar {
  * ------------------------------------------------------------
  * 【场景】
  * 把单模块工程改造成多模块 Maven 工程：common 放工具、dao 依赖 common、web 依赖 dao，最后打一个能 java -jar 直接跑的可执行包，并解决一次依赖冲突。
+ * 【呼应】本章开启构建工程新篇，坐标与生命周期贯穿后续框架、镜像与发布。
  * 【任务】
  * 1. 搭建 parent + 三个子模块的聚合结构，父 pom 用 dependencyManagement 统一版本，子模块只声明依赖不写版本号。
  * 2. 在 dao 模块引入两个间接依赖不同版本的同一个库，制造依赖冲突，用 mvn dependency:tree 定位并用 exclusions 或 dependencyManagement 解决。

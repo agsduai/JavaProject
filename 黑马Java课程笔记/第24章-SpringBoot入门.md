@@ -11,6 +11,7 @@
 - 它不是替代 Spring，而是 Spring 的"脚手架"；底层仍然是 IOC 容器、AOP、MVC。
 - 版本策略：`2.x` 对应 JDK 8+，`3.x` 要求 JDK 17+，本项目统一用 JDK 21 + Spring Boot 3.x。
 - 易错：`spring-boot-starter-parent` 管的是"依赖版本"，`spring-boot-starter-web` 管的是"功能依赖"，两者职责不同。
+- 关联：承接第22章 Maven、第23章 MyBatis、第19章 反射；为第26章 SpringBoot进阶、第27章 项目实战、第29章 微服务、第53章 SCA、第64章 开放平台铺路。
 
 **示例代码**
 ```java
@@ -1197,6 +1198,10 @@ public class StudentServiceCase {
 
 用 Spring Boot 搭一个学生服务：分层 Controller/Service/Mapper、统一响应体、参数校验、全局异常处理、Profile 区分环境，最后用 curl 跑通全套接口。
 
+**呼应**
+
+自动装配与内嵌容器贯穿后续微服务、开放平台与实战项目。
+
 **任务**
 1. 搭建工程并实现 REST 接口：GET 列表（分页）、GET 详情、POST 新增、PUT 修改、DELETE 删除，URL 与 HTTP 方法语义正确。
 2. 定义统一响应体 Result<T>（code、message、data），用 @RestControllerAdvice 把参数校验异常、业务异常、未知异常统一转换成对应 code。
@@ -1208,3 +1213,8 @@ public class StudentServiceCase {
 - [ ] 参数非法时返回 400 且 message 明确指出哪个字段不合法，不返回堆栈。
 - [ ] 未知异常返回 500 且日志里有完整堆栈，响应体不泄露内部信息。
 - [ ] 切换 Profile 后连接的数据源随之变化，控制台启动日志能看到激活的 profile。
+
+## 本章关联
+- 承接自：第22章 Maven、第23章 MyBatis、第19章 反射
+- 铺垫：第26章 SpringBoot进阶、第27章 项目实战、第29章 微服务、第53章 SCA、第64章 开放平台
+- 呼应：自动装配与内嵌容器贯穿后续微服务、开放平台与实战项目。

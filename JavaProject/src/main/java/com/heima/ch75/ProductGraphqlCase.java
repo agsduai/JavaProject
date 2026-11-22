@@ -188,6 +188,7 @@ public class ProductGraphqlCase {
  * ------------------------------------------------------------
  * 【场景】
  * 为移动端做 GraphQL BFF：schema 设计、按需取字段解决 over-fetching、DataLoader 解决 N+1、分页与游标、错误处理与部分成功、查询复杂度限制与防滥用。
+ * 【呼应】GraphQL/BFF 贯穿报表聚合。
  * 【任务】
  * 1. 设计 schema：把后端多个 REST 接口聚合成一张图，定义类型、查询、变更，说明为什么移动端适合 GraphQL。
  * 2. 实现 DataLoader：批量合并同一请求内的多次单条查询，验证 N+1 被消除（数据库调用次数下降）。

@@ -15,6 +15,7 @@
  *   - `submit` 与 `execute` 的区别：`submit` 返回 `Future`，**异常被吞进 Future**，不调用 `get()` 就永远看不到；`execute` 直接抛到线程的 `UncaughtExceptionHandler`。
  *   - 线程池不要用 `Executors` 快捷方法：`newFixedThreadPool`/`newSingleThreadExecutor` 用无界队列会 OOM，`newCachedThreadPool` 的 `max` 是 `Integer.MAX_VALUE` 会创建过多线程。阿里规约明确要求手动 `new ThreadPoolExecutor`。
  *   - 易错：以为"设了 max 就会开到 max"（队列没满就不会扩）；忘记 `shutdown()` 导致 JVM 不退出；核心线程不预热（第一次请求才创建，有毛刺）。
+ *   - 关联：承接第17章 多线程、第15章 集合；为第43章 实时计算、第50章 虚拟线程、第56章 稳定性、第61章 任务调度、第62章 Kafka铺路。
  * ============================================================
  */
 

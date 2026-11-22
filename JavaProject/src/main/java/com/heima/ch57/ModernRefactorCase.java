@@ -103,6 +103,7 @@ public class ModernRefactorCase {
  * ------------------------------------------------------------
  * 【场景】
  * 把一段 Java 8 风格的订单代码用 Java 21 特性重构：record 表达值对象、sealed 约束状态、switch 模式匹配替代 if 链、文本块写 SQL、var 简化局部变量、Sequenced Collections 统一首尾操作。
+ * 【呼应】现代语言特性贯穿字节码增强与原生镜像。
  * 【任务】
  * 1. 把 Order、Money、Address 改成 record，说明 record 的不可变语义与适用边界（什么时候不该用 record）。
  * 2. 用 sealed interface 定义订单状态，配合 switch 模式匹配穷举所有状态，验证漏写分支时编译报错。

@@ -23,6 +23,10 @@
 
 把单模块工程改造成多模块 Maven 工程：common 放工具、dao 依赖 common、web 依赖 dao，最后打一个能 java -jar 直接跑的可执行包，并解决一次依赖冲突。
 
+**呼应**
+
+本章开启构建工程新篇，坐标与生命周期贯穿后续框架、镜像与发布。
+
 **任务**
 1. 搭建 parent + 三个子模块的聚合结构，父 pom 用 dependencyManagement 统一版本，子模块只声明依赖不写版本号。
 2. 在 dao 模块引入两个间接依赖不同版本的同一个库，制造依赖冲突，用 mvn dependency:tree 定位并用 exclusions 或 dependencyManagement 解决。
@@ -36,3 +40,8 @@
 - [ ] 父 pom 中没有重复声明版本，子模块 pom 里看不到具体版本号。
 
 > 同一道题也写在 [ExecutableJar.java](ExecutableJar.java) 文件末尾的注释块中，无参考答案；完整笔记见 [第22章-Maven与项目构建.md](../../../../../../../黑马Java课程笔记/第22章-Maven与项目构建.md) 的「本章综合练习」一节。
+
+## 本章关联
+- 承接自：无（本章为新篇起点）
+- 铺垫：第23章 MyBatis、第24章 SpringBoot、第26章 SpringBoot进阶、第37章 Docker、第41章 CICD、第79章 研发效能
+- 呼应：本章开启构建工程新篇，坐标与生命周期贯穿后续框架、镜像与发布。

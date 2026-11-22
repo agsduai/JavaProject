@@ -11,6 +11,7 @@ JDBC（Java DataBase Connectivity）是 Java 官方提供的数据库访问规�
 - 驱动类：MySQL 8.x 用 `com.mysql.cj.jdbc.Driver`，5.x 用 `com.mysql.jdbc.Driver`；JDBC 4.0 之后可省略 `Class.forName`。
 - 标准步骤：加载驱动 → 获取连接 → 创建 Statement → 执行 SQL → 处理结果 → 释放资源。
 - 易错：`Connection`、`Statement`、`ResultSet` 都是稀缺资源，必须关闭；关闭顺序与打开顺序相反。
+- 关联：承接第20章 MySQL、第15章 集合；为第23章 MyBatis、第24章 SpringBoot、第77章 数据库内核铺路。
 
 **示例代码**
 ```java
@@ -878,6 +879,10 @@ class JdbcDaoCaseDao {
 
 用纯 JDBC 写一个学生管理持久层：封装工具类拿连接、用 PreparedStatement 防注入、用 ResultSet 映射实体、用事务保证批量导入要么全成功要么全失败，最后按 DAO 模式收口。
 
+**呼应**
+
+用集合承接 ResultSet，为 MyBatis 自动映射与后续 SQL 调优打底。
+
 **任务**
 1. 写 JdbcUtil：静态代码块加载驱动，提供 getConnection / close 方法，连接参数从 Properties 读取而不是硬编码。
 2. 实现 StudentDao 的增删改查：insert、deleteById、update、findById、findAll，全部用 PreparedStatement 并正确设置参数。
@@ -889,3 +894,8 @@ class JdbcDaoCaseDao {
 - [ ] 注入演示中 Statement 版本返回全部数据、PreparedStatement 版本返回空，结论清晰。
 - [ ] 批量导入失败后表内记录数与导入前一致。
 - [ ] DAO 层不出现任何 SQL 字符串拼接用户输入。
+
+## 本章关联
+- 承接自：第20章 MySQL、第15章 集合
+- 铺垫：第23章 MyBatis、第24章 SpringBoot、第77章 数据库内核
+- 呼应：用集合承接 ResultSet，为 MyBatis 自动映射与后续 SQL 调优打底。

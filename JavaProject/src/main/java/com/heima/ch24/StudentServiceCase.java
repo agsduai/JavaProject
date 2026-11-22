@@ -217,6 +217,7 @@ public class StudentServiceCase {
  * ------------------------------------------------------------
  * 【场景】
  * 用 Spring Boot 搭一个学生服务：分层 Controller/Service/Mapper、统一响应体、参数校验、全局异常处理、Profile 区分环境，最后用 curl 跑通全套接口。
+ * 【呼应】自动装配与内嵌容器贯穿后续微服务、开放平台与实战项目。
  * 【任务】
  * 1. 搭建工程并实现 REST 接口：GET 列表（分页）、GET 详情、POST 新增、PUT 修改、DELETE 删除，URL 与 HTTP 方法语义正确。
  * 2. 定义统一响应体 Result<T>（code、message、data），用 @RestControllerAdvice 把参数校验异常、业务异常、未知异常统一转换成对应 code。

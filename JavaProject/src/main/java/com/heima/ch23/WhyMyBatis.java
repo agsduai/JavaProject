@@ -13,6 +13,7 @@
  *   - 对比全自动 ORM（如 Hibernate/JPA）：MyBatis 上手快、SQL 可优化，适合互联网项目；JPA 更屏蔽数据库差异，适合领域模型稳定的系统。
  *   - MyBatis 的核心构成：`SqlSessionFactory`（工厂）、`SqlSession`（会话）、`Mapper`（接口 + SQL 映射）、`Executor`（执行器）。
  *   - 易错：MyBatis 不是"不用写 SQL"，而是"不用写 JDBC 样板代码"；SQL 依然是你的责任，也是性能调优的主战场。
+ *   - 关联：承接第20章 MySQL、第21章 JDBC、第22章 Maven；为第24章 SpringBoot、第26章 SpringBoot进阶、第77章 数据库内核铺路。
  * ============================================================
  */
 

@@ -174,6 +174,7 @@ public class StudentMapperCase {
  * ------------------------------------------------------------
  * 【场景】
  * 把第 21 章的 JDBC 版本改写成 MyBatis：Mapper 接口 + XML 映射、动态 SQL 多条件查询、resultMap 处理下划线转驼峰、一对一关联查班级，最后验证一级缓存与二级缓存。
+ * 【呼应】用反射/动态代理替代手写 JDBC，为 SpringBoot 数据层与 SQL 调优打底。
  * 【任务】
  * 1. 搭建 SqlSessionFactory（从 mybatis-config.xml 读取），实现 Mapper 接口与 XML 的对应关系，完成增删改查。
  * 2. 写动态 SQL 的 findStudents：姓名模糊、年龄区间、班级可选，用 if + where + foreach 组合，参数为空时不影响其他条件。
