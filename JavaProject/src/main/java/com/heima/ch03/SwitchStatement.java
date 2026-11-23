@@ -25,28 +25,44 @@ public class SwitchStatement {
     public static void main(String[] args) {
         // 键盘录入星期几，输出当天安排
         Scanner sc = new Scanner(System.in);
-        System.out.println("请输入今天星期几（1~7）：");
-        int week = sc.nextInt();
-        switch (week) {
+        System.out.println("请输入需要的操作");
+        int a = sc.nextInt();
+        switch (a) {
             case 1:
-                System.out.println("周一：开始上课");
+                System.out.println("打开相册");
                 break;
             case 2:
-                System.out.println("周二：写练习题");
+                System.out.println("打开相机");
                 break;
             case 3:
-                System.out.println("周三：阶段性测试");
+                System.out.println("打开通讯录");
                 break;
-            case 4:
-                System.out.println("周四：错题复盘");
-                break;
-            case 5:
-                System.out.println("周五：项目实战");
-                break;
-            default:
-                System.out.println("周末：好好休息");
-                break;
+            default :
+                System.out.println("按键无效");
+
         }
+//        System.out.println("请输入今天星期几（1~7）：");
+//        int week = sc.nextInt();
+//        switch (week) {
+//            case 1:
+//                System.out.println("周一：开始上课");
+//                break;
+//            case 2:
+//                System.out.println("周二：写练习题");
+//                break;
+//            case 3:
+//                System.out.println("周三：阶段性测试");
+//                break;
+//            case 4:
+//                System.out.println("周四：错题复盘");
+//                break;
+//            case 5:
+//                System.out.println("周五：项目实战");
+//                break;
+//            default:
+//                System.out.println("周末：好好休息");
+//                break;
+//        }
     }
 }
 

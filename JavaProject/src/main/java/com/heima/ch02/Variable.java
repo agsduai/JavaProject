@@ -25,7 +25,7 @@ public class Variable {
         int age = 18;
         double height = 1.75;
         boolean isStudent = true;
-        String name = "阿玮";
+        String name = "余梦奇";
         // 使用变量
         System.out.println("姓名：" + name);
         System.out.println("年龄：" + age);
@@ -37,6 +37,21 @@ public class Variable {
         // 变量可以参与运算
         age = age + 1;
         System.out.println("再过一年：" + age);
+
+//        练习
+        int a  = 10;
+        int b = 20;
+        int c ;
+        c = a;
+        a = b;
+        b = c;
+        System.out.println("a" + a);
+        System.out.println("b" + b);
+
+//       电影票 45 元一张，用变量保存票价和购买张数 4，计算应付总金额，输出"购买4张电影票，应付XXX元"。
+        int p = 45;
+        int g = 4;
+        System.out.println("购买4张电影票，应付"+ p * g +"元");
     }
 }
 

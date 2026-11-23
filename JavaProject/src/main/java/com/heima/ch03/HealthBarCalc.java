@@ -18,23 +18,59 @@ package com.heima.ch03;
 
 // ==================== 示例代码 ====================
 
+import java.util.Scanner;
+
 public class HealthBarCalc {
     public static void main(String[] args) {
-        // 角色初始血量
+//        // 角色初始血量
+//        int blood = 100;
+//        // 本回合受到的伤害
+//        int hurt = 45;
+//        System.out.println("受到 " + hurt + " 点伤害");
+//        // 扣血：剩余血量 = 原血量 - 伤害
+//        blood = blood - hurt;
+//        // 判断角色是否阵亡
+//        if (blood <= 0) {
+//            System.out.println("角色阵亡");
+//        }
+//        // 没有阵亡时打印当前状态
+//        if (blood > 0) {
+//            System.out.println("角色存活，当前血量为 " + blood);
+//        }
         int blood = 100;
-        // 本回合受到的伤害
-        int hurt = 45;
-        System.out.println("受到 " + hurt + " 点伤害");
-        // 扣血：剩余血量 = 原血量 - 伤害
-        blood = blood - hurt;
-        // 判断角色是否阵亡
-        if (blood <= 0) {
-            System.out.println("角色阵亡");
+//        int hurt1 = 20;
+//        blood = blood - hurt1;
+//        if (blood > 0){
+//            System.out.println("当前血量为" + blood);
+//        }else {
+//            System.out.println("角色阵亡");
+//        }
+//        int hurt2 = 50;
+//        blood =  blood - hurt2;
+//        if (blood > 0){
+//            System.out.println("当前血量为" + blood);
+//        }else {
+//            System.out.println("角色阵亡");
+//        }
+//
+//        if (blood < 30) {
+//            System.out.println("当前血量为" + blood + "血量危险，请及时治疗");
+//        }else {
+//            System.out.println("当前血量为" + blood + "状态良好");
+//        }
+        Scanner sc = new Scanner(System.in);
+        int hurt = sc.nextInt();
+        blood  = blood - hurt;
+        if (blood <= 0){
+            System.out.println("阵亡");
+        } else if (30 > blood) {
+            System.out.println("残血，快撤退");
+        } else if (70 > blood && blood > 31) {
+            System.out.println("受伤");
+        }else {
+            System.out.println("血量健康");
         }
-        // 没有阵亡时打印当前状态
-        if (blood > 0) {
-            System.out.println("角色存活，当前血量为 " + blood);
-        }
+
     }
 }
 

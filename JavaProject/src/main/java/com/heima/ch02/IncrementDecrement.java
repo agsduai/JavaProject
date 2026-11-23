@@ -37,6 +37,8 @@ public class IncrementDecrement {
         int f = 8;
         System.out.println(f--);   // 先输出8，f再变7
         System.out.println(f);     // 7
+        int x = 10;
+        int y = x++ + ++x;
     }
 }
 

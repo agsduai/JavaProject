@@ -24,15 +24,21 @@ public class BmiInput {
         // 创建Scanner对象
         Scanner sc = new Scanner(System.in);
         // 录入身高（单位：米）
-        System.out.println("请输入您的身高（米）：");
+//        System.out.println("请输入您的身高（米）：");
+//        double height = sc.nextDouble();
+        System.out.println("请输入您的身高(cm)");
         double height = sc.nextDouble();
+        height  = height / 100;
         // 录入体重（单位：公斤）
         System.out.println("请输入您的体重（公斤）：");
         double weight = sc.nextDouble();
         // 计算BMI：体重除以身高的平方
         double bmi = weight / (height * height);
+        //计算标准体重
+        double bbmi = height * height * 22;
         // 输出结果
         System.out.println("身高" + height + "米、体重" + weight + "公斤的BMI指数为：" + bmi);
+        System.out.println(bbmi);
     }
 }
 

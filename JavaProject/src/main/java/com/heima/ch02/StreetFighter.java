@@ -34,6 +34,36 @@ public class StreetFighter {
         System.out.println("防御力：" + defense);
         System.out.println("必杀技：" + skill);
         System.out.println("是否已解锁：" + isUnlock);
+
+
+        //肯
+        String name1 = "肯";
+        int hp1 = 280;
+        int attack1 = 90;
+        int defense1 = 45;
+        String skill1 = "升龙拳";
+        boolean isUnlock1 = true;
+
+        System.out.println("===== 角色信息 =====");
+        System.out.println("姓名：" + name1);
+        System.out.println("血量：" + hp1);
+        System.out.println("攻击力：" + attack1);
+        System.out.println("防御力：" + defense1);
+        System.out.println("必杀技：" + skill1);
+        System.out.println("是否已解锁：" + isUnlock1);
+
+        //春丽
+        String name2 = "春丽";
+        int denji = 18;
+        int hp2 = 320;
+        float jingyan  = 9765.5F;
+        boolean zudui = true;
+        System.out.println(name2 + "| 等级" + denji + "| 血量" + hp2 + "| 是否组队" + zudui);
+
+        //3
+        System.out.println("隆对肯打出一记波动拳");
+        int sh = attack - defense1;
+        System.out.println("肯受到" + sh + "点伤害，剩余血量" + (hp1-sh));
     }
 }
 

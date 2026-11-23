@@ -19,6 +19,8 @@ package com.heima.ch03;
 
 // ==================== 示例代码 ====================
 
+import java.util.Scanner;
+
 public class IfBasic {
     public static void main(String[] args) {
         int money = 5200;
@@ -33,6 +35,27 @@ public class IfBasic {
             System.out.println("满分，奖励夏令营");
         }
         System.out.println("程序结束");
+
+        int age = 18;
+        if (age >= 18) {
+            System.out.println("可以进入网吧");
+        }
+
+        int a = 123;
+        int b = 456;
+        if (a > b) {
+            System.out.println(a + "更大");
+        }else {
+            System.out.println(b + "更大");
+        }
+
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        if (num % 2 == 0) {
+            System.out.println("偶数");
+        }else {
+            System.out.println("奇数");
+        }
     }
 }
 

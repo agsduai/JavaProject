@@ -36,6 +36,14 @@ public class Identifier {
         // int stu-name = 3;   // 不能包含减号
         System.out.println(studentScore + " " + maxPrice + " " + userIsLogin);
         System.out.println(student_score + " " + xueShengNianLing);
+
+
+        int studentGrades = 260;
+        int totalOrderAmount = 980;
+        int currentGameLevelCount = 18;
+        boolean whetherTheUserIsLoggedIn  = true;
+
+        int MaxScore = 90;
     }
 }
 

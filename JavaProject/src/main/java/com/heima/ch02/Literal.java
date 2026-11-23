@@ -34,6 +34,10 @@ public class Literal {
         System.out.println(false);
         // 空字符串也是合法的字符串字面量
         System.out.println("");
+
+
+        System.out.println("`他说：\"学习Java难吗？不难!\"`");
+
     }
 }
 

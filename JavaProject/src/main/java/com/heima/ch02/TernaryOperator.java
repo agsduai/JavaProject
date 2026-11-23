@@ -19,6 +19,8 @@ package com.heima.ch02;
 
 // ==================== 示例代码 ====================
 
+import java.util.Scanner;
+
 public class TernaryOperator {
     public static void main(String[] args) {
         // 三元运算符：关系表达式 ? 值1 : 值2
@@ -31,6 +33,14 @@ public class TernaryOperator {
         System.out.println(a > 0 ? "正数" : "非正数");
         // 判断奇偶：余数为0是偶数
         System.out.println(a % 2 == 0 ? "偶数" : "奇数");
+        Scanner sc = new Scanner(System.in);
+        System.out.println("请输入第一个数");
+        int c = sc.nextInt();
+        System.out.println("请输入第二个数");
+        int d = sc.nextInt();
+        int x = c > d ? c : d;
+        System.out.println(x);
+
     }
 }
 

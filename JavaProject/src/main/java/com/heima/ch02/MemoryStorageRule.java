@@ -22,11 +22,12 @@ package com.heima.ch02;
 public class MemoryStorageRule {
     public static void main(String[] args) {
         // 二进制字面量：0b开头
-        int a = 0b1010;    // 十进制的10
+        int a = 0b110100;    // 十进制的10
         System.out.println(a);
         // 八进制字面量：0开头
         int b = 0101;      // 1*64 + 0*8 + 1 = 65
         System.out.println(b);
+
         // 十六进制字面量：0x开头
         int c = 0x1A;      // 1*16 + 10 = 26
         System.out.println(c);
@@ -35,6 +36,21 @@ public class MemoryStorageRule {
         System.out.println(d);
         // 无论用什么进制书写，打印出来的都是十进制结果
         System.out.println(0b1111);   // 15
+
+        int e = 0b00111100;
+        System.out.println(e);
+
+        int f = 00074;
+        System.out.println(f);
+
+        int g = 0x3c;
+        System.out.println(g);
+
+        int h = 0b00111000;
+        System.out.println(h);
+
+        byte i = (byte) 0b10111000;
+        System.out.println(i);
     }
 }
 
@@ -42,8 +58,11 @@ public class MemoryStorageRule {
  * ============================================================
  * 课后练习题（无参考答案）
  * ------------------------------------------------------------
- * 1. 手工完成进制转换：把十进制 52 转成二进制；把二进制 101011 转成十进制；再把十进制 100 分别写成二进制、八进制、十六进制。
+ * 1. 手工完成进制转换：把十进制 52 转成二进制 110100；把二进制 101011 转成十进制 43；再把十进制 100 分别写成二进制0b11000100、八进制 0114、十六进制 0x64 。
+ *
  * 2. 编写程序，分别用 0b、0、0x 三种前缀的字面量表示同一个数值 60，输出三次结果验证它们相等。
+ *  ob
  * 3. 挑战：按原码、反码、补码的规则写出 8 位二进制下 +56 与 -56 的表示过程，并用一句话说明计算机为什么要用补码存储数据。
+ *
  * ============================================================
  */

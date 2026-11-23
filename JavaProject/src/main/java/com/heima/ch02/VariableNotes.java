@@ -37,6 +37,11 @@ public class VariableNotes {
         // 一行可以定义多个同类型变量（了解，不推荐）
         int x = 1, y = 2;
         System.out.println(x + y);
+
+        long a = 384400000;
+        float b = 340.5F;
+        System.out.println(a);
+        System.out.println(b);
     }
 }
 
@@ -45,15 +50,18 @@ public class VariableNotes {
  * 课后练习题（无参考答案）
  * ------------------------------------------------------------
  * 1. 找出下列每行代码中的错误并改正：`int a = 3.14;`、`long b = 10000000000;`、`float c = 9.5;`、`int 2x = 10;`。
+ *                               整数类型值是浮点数  大数据没有加L              float数据后面要加f   变量命名有问题
  * 2. 用 long 定义变量保存地球到月球的平均距离 384400000（米），用 float 定义变量保存空气中声速 340.5（米/秒），保证编译通过并输出两个变量。
+ * long a = 384400000; float b = 340.5f;
+ *
  * 3. 挑战：下面代码有两处编译错误，指出错误所在行、说明原因并改正：
  *    public static void main(String[] args) {
- *        int x;
- *        System.out.println(x);
  *        {
+ *            int x  = 0;
+ *            System.out.println(x);
  *            int y = 5;
+ *            System.out.println(Y);
  *        }
- *        System.out.println(y);
  *    }
  * ============================================================
  */

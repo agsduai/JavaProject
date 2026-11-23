@@ -24,17 +24,36 @@ import java.util.Scanner;
 
 public class KeyboardInput {
     public static void main(String[] args) {
-        // 2. 创建Scanner对象
+//        // 2. 创建Scanner对象
+//        Scanner sc = new Scanner(System.in);
+//        // 3. 接收整数
+//        System.out.println("请输入一个整数：");
+//        int num = sc.nextInt();
+//        // 接收小数
+//        System.out.println("请输入一个小数：");
+//        double num2 = sc.nextDouble();
+//        // 把录入的数据输出
+//        System.out.println("您录入的整数是：" + num);
+//        System.out.println("您录入的小数是：" + num2);
         Scanner sc = new Scanner(System.in);
-        // 3. 接收整数
-        System.out.println("请输入一个整数：");
-        int num = sc.nextInt();
-        // 接收小数
-        System.out.println("请输入一个小数：");
-        double num2 = sc.nextDouble();
-        // 把录入的数据输出
-        System.out.println("您录入的整数是：" + num);
-        System.out.println("您录入的小数是：" + num2);
+//        String input = sc.nextLine();
+//        System.out.println("我今年: " + input + "岁");
+//
+//        int a = sc.nextInt();
+//        int b = sc.nextInt();
+//        double c = sc.nextDouble();
+//        System.out.println(a);
+//        System.out.println(b);
+//        System.out.println(c);
+
+        System.out.println("请输入姓名");
+        String name = sc.nextLine();
+        System.out.println("请输入年龄");
+        int age = sc.nextInt();
+        System.out.println("请输入身高");
+        double salary = sc.nextDouble();
+        System.out.println("姓名:" + name + " | 年龄:" + age + " | 身高" + salary);
+
     }
 }
 

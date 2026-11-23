@@ -18,10 +18,13 @@ package com.heima.ch02;
 
 // ==================== 示例代码 ====================
 
+import java.util.Scanner;
+
 public class TimeConverter {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
         // 总秒数
-        int totalSeconds = 7256;
+        int totalSeconds = sc.nextInt();
         // 小时：整除3600
         int hour = totalSeconds / 3600;
         // 分钟：先对3600取余拿到不满1小时的秒数，再整除60

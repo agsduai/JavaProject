@@ -18,20 +18,41 @@ package com.heima.ch02;
 
 // ==================== 示例代码 ====================
 
+import java.util.Scanner;
+
 public class NumberSplit {
     public static void main(String[] args) {
-        // 待拆分的三位数
-        int num = 587;
-        // 个位：对10取余
+//        // 待拆分的三位数
+//        int num = 587;
+//        // 个位：对10取余
+//        int ge = num % 10;
+//        // 十位：先除以10去掉个位，再对10取余
+//        int shi = num / 10 % 10;
+//        // 百位：直接除以100
+//        int bai = num / 100;
+//        // 输出拆分结果
+//        System.out.println(num + "的个位：" + ge);
+//        System.out.println(num + "的十位：" + shi);
+//        System.out.println(num + "的百位：" + bai);
+//        int num = 1234;
+//        int ge = num % 10;
+//        int shi = (num / 10) %10;
+//        int bai = (num / 100) %10;
+//        int qian = num / 1000;
+//        System.out.println("千：" + qian + "百" + bai + "十" + shi + "个" +ge);
+        Scanner sc = new Scanner(System.in);
+//        System.out.println("请输入你要倒叙的三个数字");
+//        int num = sc.nextInt();
+//        int ge = num % 10;
+//        int shi = num / 10 % 10;
+//        int bai = num / 100;
+//        System.out.println(ge+" "+shi+" "+bai);
+        System.out.println("请输入；要计算的5个数字");
+        int num = sc.nextInt();
         int ge = num % 10;
-        // 十位：先除以10去掉个位，再对10取余
-        int shi = num / 10 % 10;
-        // 百位：直接除以100
-        int bai = num / 100;
-        // 输出拆分结果
-        System.out.println(num + "的个位：" + ge);
-        System.out.println(num + "的十位：" + shi);
-        System.out.println(num + "的百位：" + bai);
+        int should = num / 10000;
+        System.out.println(ge + should);
+
     }
 }
 

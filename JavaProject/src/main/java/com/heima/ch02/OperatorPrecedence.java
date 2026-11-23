@@ -16,37 +16,11 @@
 
 package com.heima.ch02;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Scanner;
+
 // ==================== 示例代码 ====================
-
-public class OperatorPrecedence {
-    public static void main(String[] args) {
-        // 乘除模高于加减
-        System.out.println(3 + 4 * 2);     // 11
-        System.out.println((3 + 4) * 2);   // 14：小括号改变顺序
-        System.out.println(5 % 2 * 3);     // 3：同级别从左到右
-        // && 优先级高于 ||
-        System.out.println(true || false && false);     // true：先算&&
-        System.out.println((true || false) && false);   // false：加括号改变顺序
-        // 关系高于逻辑
-        int a = 10;
-        int b = 5;
-        System.out.println(a > b && b > 0);   // 先比较再逻辑与，true
-        // 一元运算符优先级很高
-        int c = 5;
-        System.out.println(-c * 2 + 10);   // 0：先取负再乘2
-    }
-}
-
-/*
- * ============================================================
- * 课后练习题（无参考答案）
- * ------------------------------------------------------------
- * 1. 先心算预测输出结果，再写程序验证：`3 + 4 * 2`、`(3 + 4) * 2`、`10 > 3 && 2 > 1`、`5 % 2 * 3`。
- * 2. 对表达式 `6 % 4 + 3 * 2`：先预测不加括号的结果；再通过添加小括号写出至少两个结果不同的版本，逐一验证。
- * 3. 挑战：用三个 boolean 变量 a、b、c 分别计算 `a || b && c` 与 `(a || b) && c`，输出两组结果，并在注释里说明优先级差异如何导致了不同。
- * ============================================================
- */
-
 /*
  * ============================================================
  * 本章综合练习（无参考答案）
@@ -65,3 +39,62 @@ public class OperatorPrecedence {
  * [ ] 代码中不出现魔法数字，折扣率与满减阈值都定义成具名常量。
  * ============================================================
  */
+public class OperatorPrecedence {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("录入单价");
+        double a = sc.nextDouble();
+        System.out.println("数量");
+        int b = sc.nextInt();
+        System.out.println("会员等级");
+        char c = sc.next().charAt(0);
+
+        double d = a * b;
+        if (c == 'A') {
+            d = d * 0.8;
+        } else if (c == 'B') {
+            d = d * 0.9;
+        } else if (c == 'C') {
+        }else {
+            System.out.println("错误");
+        }
+        d = d > 100 ? d - 15 : d;
+        String s = BigDecimal.valueOf(d).setScale(2, RoundingMode.HALF_UP).toString();
+        System.out.println(s);// "2.68"
+
+
+
+        int l = sc.nextInt();
+        int ge  = l % 10;
+        int shi = (l / 10) % 10;
+        int bai = (l / 100) % 10;
+        System.out.println("个:" + ge + " | 十：" + shi + " | 百：" + bai);
+
+//        // 乘除模高于加减
+//        System.out.println(3 + 4 * 2);     // 11
+//        System.out.println((3 + 4) * 2);   // 14：小括号改变顺序
+//        System.out.println(5 % 2 * 3);     // 3：同级别从左到右
+//        // && 优先级高于 ||
+//        System.out.println(true || false && false);     // true：先算&&
+//        System.out.println((true || false) && false);   // false：加括号改变顺序
+//        // 关系高于逻辑
+//        int a = 10;
+//        int b = 5;
+//        System.out.println(a > b && b > 0);   // 先比较再逻辑与，true
+//        // 一元运算符优先级很高
+//        int c = 5;
+//        System.out.println(-c * 2 + 10);   // 0：先取负再乘2
+    }
+}
+
+/*
+ * ============================================================
+ * 课后练习题（无参考答案）
+ * ------------------------------------------------------------
+ * 1. 先心算预测输出结果，再写程序验证：`3 + 4 * 2`、`(3 + 4) * 2`、`10 > 3 && 2 > 1`、`5 % 2 * 3`。
+ * 2. 对表达式 `6 % 4 + 3 * 2`：先预测不加括号的结果；再通过添加小括号写出至少两个结果不同的版本，逐一验证。
+ * 3. 挑战：用三个 boolean 变量 a、b、c 分别计算 `a || b && c` 与 `(a || b) && c`，输出两组结果，并在注释里说明优先级差异如何导致了不同。
+ * ============================================================
+ */
+
+

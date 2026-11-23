@@ -21,18 +21,39 @@ import java.util.Scanner;
 
 public class TwoNumberSum {
     public static void main(String[] args) {
-        // 创建Scanner对象
+//        // 创建Scanner对象
+//        Scanner sc = new Scanner(System.in);
+//        // 录入第一个整数
+//        System.out.println("请输入第一个整数：");
+//        int a = sc.nextInt();
+//        // 录入第二个整数
+//        System.out.println("请输入第二个整数：");
+//        int b = sc.nextInt();
+//        // 计算两数之和
+//        int sum = a + b;
+//        // 输出完整算式与结果
+//        System.out.println(a + " + " + b + " = " + sum);
+//
+//        int sum2 = a - b;
+//        System.out.println(a + " - " + b + " = " + sum2);
+//
+//        int sum3 = a * b;
+//        System.out.println(a + " * " + b + " = " + sum3);
+
         Scanner sc = new Scanner(System.in);
-        // 录入第一个整数
-        System.out.println("请输入第一个整数：");
-        int a = sc.nextInt();
-        // 录入第二个整数
-        System.out.println("请输入第二个整数：");
+//        System.out.println("请输入第一个小数");
+//        double a = sc.nextDouble();
+//        System.out.println("请输入第二个小数");
+//        double b = sc.nextDouble();
+//        double sum = a+b;
+//        System.out.println(a + "+" + b + "=" + sum);
+
+        System.out.println("请录入商品单价");
+        double a = sc.nextDouble();
+        System.out.println("请录入数量");
         int b = sc.nextInt();
-        // 计算两数之和
-        int sum = a + b;
-        // 输出完整算式与结果
-        System.out.println(a + " + " + b + " = " + sum);
+        double sum = a * b;
+        System.out.println("单价"+ a + "元，购买" + b + "件，总价" + sum +"元");
     }
 }
 
