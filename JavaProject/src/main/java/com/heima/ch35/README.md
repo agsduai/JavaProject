@@ -28,7 +28,7 @@
 
 **呼应**
 
-HTTP/TCP 是 Web、微服务、开放平台、IM 与 GraphQL 的共同协议底座。
+HTTP/TCP 是开放平台、IM 与 GraphQL 的共同协议底座。
 
 **任务**
 1. 手写 DNS 解析流程模拟：本地缓存 → hosts → 递归查询，打印每一跳的耗时与结果，说明 TTL 的作用。
@@ -46,5 +46,5 @@ HTTP/TCP 是 Web、微服务、开放平台、IM 与 GraphQL 的共同协议底�
 
 ## 本章关联
 - 承接自：第18章 网络编程
-- 铺垫：第24章 SpringBoot、第29章 微服务、第37章 Docker、第64章 开放平台、第65章 IM、第75章 GraphQL
-- 呼应：HTTP/TCP 是 Web、微服务、开放平台、IM 与 GraphQL 的共同协议底座。
+- 铺垫：第37章 Docker、第64章 开放平台、第65章 IM、第75章 GraphQL
+- 呼应：HTTP/TCP 是开放平台、IM 与 GraphQL 的共同协议底座。

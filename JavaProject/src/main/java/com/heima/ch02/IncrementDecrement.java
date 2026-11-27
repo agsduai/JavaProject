@@ -38,7 +38,9 @@ public class IncrementDecrement {
         System.out.println(f--);   // 先输出8，f再变7
         System.out.println(f);     // 7
         int x = 10;
-        int y = x++ + ++x;
+        // 先取 x 的旧值 10，再把 x 自增为 11；随后前置自增到 12 再参与加法
+        int y = x++ + ++x;   // y = 10 + 12 = 22，x = 12
+        System.out.println("x=" + x + "，y=" + y);
     }
 }
 

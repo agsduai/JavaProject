@@ -50,9 +50,9 @@ public class KeyboardInput {
         String name = sc.nextLine();
         System.out.println("请输入年龄");
         int age = sc.nextInt();
-        System.out.println("请输入身高");
-        double salary = sc.nextDouble();
-        System.out.println("姓名:" + name + " | 年龄:" + age + " | 身高" + salary);
+        System.out.println("请输入身高（米）");
+        double height = sc.nextDouble();
+        System.out.println("姓名：" + name + " | 年龄：" + age + " | 身高：" + height + "m");
 
     }
 }

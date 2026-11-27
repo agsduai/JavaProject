@@ -38,10 +38,10 @@ public class VariableNotes {
         int x = 1, y = 2;
         System.out.println(x + y);
 
-        long a = 384400000;
-        float b = 340.5F;
-        System.out.println(a);
-        System.out.println(b);
+        long distance = 384400000L;
+        float speed = 340.5F;
+        System.out.println("地月平均距离：" + distance + "米");
+        System.out.println("空气中声速：" + speed + "米/秒");
     }
 }
 

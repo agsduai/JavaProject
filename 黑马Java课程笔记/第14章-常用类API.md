@@ -174,7 +174,7 @@ public class WrapperDemo {
 **课后练习**
 
 1. 定义字符串 `"666"`，把它转成 int 后乘以 2 并输出结果；再尝试用 `Integer.parseInt` 转换字符串 `"66a6"`，运行后阅读控制台异常信息，记录异常类型和出错原因。
-2. 编写方法 `parseIntSafely(String s)`：字符串合法时返回对应的整数，不合法时返回 -1 且程序不能崩溃；在 main 中分别用 `"1024"`、`"12x"`、空字符串三种输入测试。
+2. 编写方法 `parseIntSafely(String s)`：字符串合法时返回对应的整数，不合法时返回 -1。先用 `Integer.parseInt` 直接转 `"1024"`、`"12x"`、空字符串三种输入，记录非法输入抛出的异常类型（异常处理在第 15 章系统讲）；学过之后再改成 try-catch 版本，让方法不崩溃。
 3. 先预测下面每个输出的值再运行验证：`Integer a = 100, b = 100, c = 200, d = 200;`，分别输出 `a == b`、`c == d`、`a.equals(b)`、`c.equals(d)` 的结果；若有预测错误的，把所有 `==` 比较改写成 equals 并解释为什么 `==` 不可靠。
 
 ### 14-04 BigInteger和BigDecimal
@@ -233,22 +233,248 @@ public class BigDecimalDemo {
 2. 超市结算：单价 3.5 元的商品买了 7 件，用 BigDecimal 计算总价；再把 100 元平均分给 3 人，计算每人应付金额并保留 2 位小数（四舍五入）。
 3. 用 BigInteger 计算 100 的阶乘（100!）并输出结果，然后统计这个结果一共有多少位数字。
 
+### 14-05 异常处理入门
+
+**知识点**
+
+- - Throwable 分两支：Error（JVM 级故障，如 StackOverflowError，不应捕获）与 Exception（程序可处理）。
+- - Exception 分**受检**（Checked，如 IOException、SQLException：编译器要求处理）与**非受检**（RuntimeException 及其子类，如 NullPointerException、NumberFormatException、ArrayIndexOutOfBoundsException）。
+- - 捕获用 `try-catch`：catch 可以写多个，必须"子类在前、父类在后"；`finally` 无论是否异常都会执行（`System.exit` 除外）。
+- - 抛出用 `throw new XxxException(...)`；本方法不处理时用 `throws` 在方法签名上声明，责任交给调用方。
+- - 自定义异常继承 `Exception`（受检，调用方必须处理）或 `RuntimeException`（非受检）；构造里一般保留 message 与 cause。
+- - `try-with-resources`（JDK 7+）自动关闭实现了 `AutoCloseable` 的资源，关闭顺序与打开相反，比手写 finally 更安全，第 16 章 IO 会大量使用。
+- - 易错：catch 里把异常吞掉不打印（问题被隐藏）；finally 里写 return 会吞掉 try 中的异常；catch 顺序写反（父类在前）直接编译报错。
+- - 异常信息要"带上下文"：至少写清操作、参数、实际值，否则线上只能看到一句"系统错误"。
+
+**示例代码**
+
+```java
+class ExceptionBasicsWallet {
+    private int balanceFen;
+
+    ExceptionBasicsWallet(int balanceFen) {
+        this.balanceFen = balanceFen;
+    }
+
+    void pay(int amountFen) {
+        if (amountFen > balanceFen) {
+            throw new InsufficientBalanceException(
+                    "余额不足：需要 " + amountFen + " 分，实际 " + balanceFen + " 分");
+        }
+        balanceFen -= amountFen;
+    }
+
+    int balanceFen() {
+        return balanceFen;
+    }
+}
+
+/** 非受检异常：调用方可以处理，也可以不处理 */
+class InsufficientBalanceException extends RuntimeException {
+    InsufficientBalanceException(String message) {
+        super(message);
+    }
+}
+
+/** 受检异常：调用方必须处理（try-catch 或继续 throws） */
+class RefundRejectedException extends Exception {
+    RefundRejectedException(String message) {
+        super(message);
+    }
+}
+
+public class ExceptionHandlingBasics {
+    public static void main(String[] args) {
+        // 1) 非受检异常：NumberFormatException
+        try {
+            int n = Integer.parseInt("12x");
+            System.out.println("解析成功：" + n);
+        } catch (NumberFormatException e) {
+            System.out.println("捕获 NumberFormatException：" + e.getMessage());
+        }
+
+        // 2) 多个 catch：子类在前、父类在后；finally 一定执行
+        try {
+            int[] arr = {10, 20};
+            System.out.println("越界访问：" + arr[2]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("先命中具体异常：" + e.getClass().getSimpleName());
+        } catch (RuntimeException e) {
+            System.out.println("再兜住其余运行时异常：" + e.getClass().getSimpleName());
+        } finally {
+            System.out.println("finally 一定执行：这一轮检查结束");
+        }
+
+        // 3) 自定义非受检异常：带业务语义的错误信息
+        ExceptionBasicsWallet wallet = new ExceptionBasicsWallet(500);
+        try {
+            wallet.pay(800);
+        } catch (InsufficientBalanceException e) {
+            System.out.println("钱包拒绝支付：" + e.getMessage());
+        }
+
+        // 4) 自定义受检异常：方法签名必须声明，调用方必须处理
+        try {
+            refund(200);
+        } catch (RefundRejectedException e) {
+            System.out.println("退款被拒：" + e.getMessage());
+        }
+
+        // 5) try-with-resources：自动关闭，顺序与打开相反
+        try (ExceptionBasicsTicket first = new ExceptionBasicsTicket("A-1024");
+             ExceptionBasicsTicket second = new ExceptionBasicsTicket("A-1025")) {
+            System.out.println("使用资源：" + first.name() + "、" + second.name());
+        }
+
+        System.out.println("余额：" + wallet.balanceFen() + " 分");
+    }
+
+    static void refund(int amountFen) throws RefundRejectedException {
+        if (amountFen > 100) {
+            throw new RefundRejectedException(
+                    "单笔退款不得超过 100 分，实际 " + amountFen + " 分");
+        }
+        System.out.println("退款成功：" + amountFen + " 分");
+    }
+
+    /** 模拟一个需要关闭的资源 */
+    static class ExceptionBasicsTicket implements AutoCloseable {
+        private final String name;
+
+        ExceptionBasicsTicket(String name) {
+            this.name = name;
+        }
+
+        String name() {
+            return name;
+        }
+
+        @Override
+        public void close() {
+            System.out.println("关闭资源：" + name);
+        }
+    }
+}
+```
+
+**课后练习**
+
+------------------------------------------------------------
+1. 用 `Integer.parseInt` 分别解析 `"12x"`、`""`、`null` 三种输入，把每种抛出的异常类名与 message 记录成表格，说明 `null` 为什么抛的不是 NumberFormatException。
+2. 写方法 `divide(int a, int b)`：b 为 0 时抛出**非受检**自定义异常 `DivideByZeroException`；再写一个**受检**版本（方法签名带 `throws`），在 main 里分别 try-catch，说明为什么受检版本的调用方"不处理就编译不过"。
+3. 挑战：写一个 finally 里 return 的最小例子，验证它会吞掉 try 中的异常；再改写成正确写法（finally 只做清理、不 return），并说明 try-with-resources 相比 finally 关闭资源的两个优势。
+/
+
+### 14-06 Lambda 与函数式接口入门
+
+**知识点**
+
+- - 函数式接口：只声明**一个抽象方法**的接口（SAM）。`@FunctionalInterface` 只是让编译器帮你检查"只能有一个抽象方法"，不是使用 lambda 的前提。
+- - Lambda 语法：`(参数) -> 表达式` 或 `(参数) -> { 语句块; return ...; }`；参数类型可省略，由**目标类型**推断。
+- - Lambda 必须有目标类型：能赋给函数式接口变量、能作为函数式接口参数；不能直接赋给 `Object`。
+- - 方法引用 `类::静态方法`、`对象::实例方法`、`类::实例方法`、`构造器::new` 是 lambda 的简写，前提是参数顺序与返回类型对得上。
+- - JDK 内置四大接口：`Function<T,R>` 转换、`Consumer<T>` 消费、`Supplier<T>` 供给、`Predicate<T>` 判断；变体有 `BiFunction`、`UnaryOperator` 等。
+- - 变量捕获：lambda 只能读 **effectively final** 的局部变量（与匿名内部类同一规则）；要"累加"就用数组或 `AtomicInteger` 这类容器。
+- - 常见落点：`Comparator.comparing(...).reversed()`、`List.sort`、`forEach`、`Map.computeIfAbsent`、Stream 的 `filter`/`map`（第 15 章反复使用）。
+- - 易错：语句块里忘了 `return`；试图在 lambda 里给外部局部变量赋值（编译报错）；给有多个抽象方法的接口写 lambda（编译报错）。
+
+**示例代码**
+
+```java
+public class LambdaBasics {
+    /** 只有一个抽象方法 → 可以用 lambda 实现 */
+    @FunctionalInterface
+    interface Formatter {
+        String format(int fen);
+    }
+
+    public static void main(String[] args) {
+        // 1) 最基础：函数式接口 + lambda（表达式写法）
+        Formatter yuan = fen -> String.format("%d.%02d", fen / 100, fen % 100);
+        System.out.println("格式化：" + yuan.format(1234));
+
+        // 2) 语句块写法：有语句块就必须显式 return
+        Formatter withSign = fen -> {
+            String base = yuan.format(Math.abs(fen));
+            return (fen < 0 ? "-" : "") + base;
+        };
+        System.out.println("带符号：" + withSign.format(-1234));
+
+        // 3) 四大内置函数式接口 + 方法引用 / 构造器引用
+        Function<String, Integer> length = String::length;
+        Consumer<String> printer = s -> System.out.println("消费：" + s);
+        Supplier<List<String>> supplier = ArrayList::new;
+        Predicate<String> isPhone = s -> s.length() == 11 && s.startsWith("1");
+        System.out.println("长度：" + length.apply("lambda"));
+        printer.accept("一条消息");
+        List<String> list = supplier.get();
+        System.out.println("手机号判断：" + isPhone.test("13812345678")
+                + " / " + isPhone.test("123"));
+
+        // 4) Comparator.comparing + reversed + thenComparing
+        List<String> names = new ArrayList<>(List.of("Tom", "Alice", "Bob", "Anna"));
+        names.sort(Comparator.comparing(String::length).reversed()
+                .thenComparing(Comparator.<String>naturalOrder()));
+        System.out.println("按长度降序、同长度按字典序：" + names);
+
+        // 5) 变量捕获：只能读 effectively final 的局部变量
+        int base = 100;
+        Function<Integer, Integer> addBase = n -> n + base;
+        System.out.println("捕获局部变量：" + addBase.apply(5));
+
+        // 6) 把 lambda 存进 Map，按名字取用
+        Map<String, Formatter> formatters = Map.of("yuan", yuan, "sign", withSign);
+        System.out.println("从 Map 取用：" + formatters.get("yuan").format(99));
+    }
+}
+```
+
+**课后练习**
+
+------------------------------------------------------------
+1. 定义 `@FunctionalInterface` 接口 `Calculator { int apply(int a, int b); }`，用 lambda 分别实现加、减、乘，放进 `Map<String, Calculator>`，按名字取用并打印 6 组结果。
+2. 给定 `List<String>`，用 `Comparator.comparing` 按长度升序、长度相同按字典序降序排序，再用方法引用打印每个元素；统计这段代码用了几个 lambda、几个方法引用。
+3. 挑战：把 3 个 lambda 改写成方法引用（静态方法、实例方法、构造器各一个），再写一个"参数顺序不匹配导致方法引用编译失败"的反例，并说明什么时候只能写 lambda 而不能用方法引用。
+/
+/*
+本章综合练习（无参考答案）
+------------------------------------------------------------
+【场景】
+做一个小型分期计算器：本金、期数、年利率由用户输入，输出每期应还、总利息、总还款；同时用 Math 做取整与幂运算、用包装类处理空值、用 BigInteger 演示阶乘溢出。金额一律用 BigDecimal，录入要能扛住非法输入，结果用 lambda 统一格式化。
+【任务】
+1. 用 BigDecimal 实现等额本息每期还款额计算，结果保留两位小数并指定 HALF_UP 舍入，说明为什么不能用 double。
+2. 用 Math 实现四舍五入到分、向上取整到元、求最大最小值，对比 Math.round 与 BigDecimal.setScale 的差异。
+3. 用 Integer 包装类演示自动装箱拆箱，写出一个 null 拆箱导致 NullPointerException 的例子及修复方式；再用 BigInteger 计算 50! 并与 long 版本对比，说明 long 从哪个阶乘开始溢出。
+4. 用 try-catch 让录入健壮：本金、期数、年利率输入非数字、期数为 0、利率为负时都要给出提示并重新录入，程序不崩溃；finally 里打印"本次录入结束"。
+5. 自定义函数式接口 `MoneyFormatter { String format(BigDecimal amount); }`，用 lambda 实现"元.分"两位输出，再用 lambda 把每期还款额按金额降序排序后打印。
+【验收清单】
+[ ] 分期结果与手工计算误差不超过 0.01 元，每期金额之和等于总还款额。
+[ ] 本金为 0、期数为 0、利率为 0 三种边界都有明确处理。
+[ ] null 拆箱的异常能被复现，并在修复后不再出现。
+[ ] 所有金额变量类型统一为 BigDecimal，代码中不出现 double 参与金额运算。
+[ ] 非法输入（字母、负数、0 期）不会让程序崩溃，能重新录入并给出明确提示。
+[ ] lambda 排序与 MoneyFormatter 输出正确，且 MoneyFormatter 只有一个抽象方法。
+/
+
 ## 本章综合练习
 
-### 综合题：金融分期计算器
+### 综合题：金融分期计算器（健壮性与 lambda 收口）
 
 **场景**
 
-做一个小型分期计算器：本金、期数、年利率由用户输入，输出每期应还、总利息、总还款；同时用 Math 做取整与幂运算、用包装类处理空值、用 BigInteger 演示阶乘溢出。金额一律用 BigDecimal。
+做一个小型分期计算器：本金、期数、年利率由用户输入，输出每期应还、总利息、总还款；同时用 Math 做取整与幂运算、用包装类处理空值、用 BigInteger 演示阶乘溢出。金额一律用 BigDecimal，录入要能扛住非法输入，结果用 lambda 统一格式化。
 
 **任务**
 1. 用 BigDecimal 实现等额本息每期还款额计算，结果保留两位小数并指定 HALF_UP 舍入，说明为什么不能用 double。
 2. 用 Math 实现四舍五入到分、向上取整到元、求最大最小值，对比 Math.round 与 BigDecimal.setScale 的差异。
-3. 用 Integer 包装类演示自动装箱拆箱，并写出一个 null 拆箱导致 NullPointerException 的例子及修复方式。
-4. 用 BigInteger 计算 50! 并与 long 版本对比，说明 long 在哪个阶乘开始溢出。
+3. 用 Integer 包装类演示自动装箱拆箱，写出一个 null 拆箱导致 NullPointerException 的例子及修复方式；再用 BigInteger 计算 50! 并与 long 版本对比，说明 long 从哪个阶乘开始溢出。
+4. 用 try-catch 让录入健壮：本金、期数、年利率输入非数字、期数为 0、利率为负时都要给出提示并重新录入，程序不崩溃；finally 里打印"本次录入结束"。
+5. 自定义函数式接口 `MoneyFormatter { String format(BigDecimal amount); }`，用 lambda 实现"元.分"两位输出，再用 lambda 把每期还款额按金额降序排序后打印。
 
 **验收清单**
 - [ ] 分期结果与手工计算误差不超过 0.01 元，每期金额之和等于总还款额。
 - [ ] 本金为 0、期数为 0、利率为 0 三种边界都有明确处理。
 - [ ] null 拆箱的异常能被复现，并在修复后不再出现。
 - [ ] 所有金额变量类型统一为 BigDecimal，代码中不出现 double 参与金额运算。
+- [ ] 非法输入（字母、负数、0 期）不会让程序崩溃，能重新录入并给出明确提示。
+- [ ] lambda 排序与 MoneyFormatter 输出正确，且 MoneyFormatter 只有一个抽象方法。

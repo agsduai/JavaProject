@@ -38,7 +38,8 @@ public class ForBasicPractice {
 //            }
 //        }
 //        System.out.println("1~100的偶数和：" + evenSum);
-        int sum = 1;
+        // 练习3：求 1×2×3×…×10（累乘，初值必须是 1）
+        int product = 1;
 //        int s = 0;
 //        for(int i=1;i<=100;i++) {
 //            if (i % 3 == 0) {
@@ -49,9 +50,9 @@ public class ForBasicPractice {
 //        System.out.println(s);
 
         for (int i = 1; i <= 10; i++) {
-            sum *= i;
+            product *= i;
         }
-        System.out.println(sum);
+        System.out.println("1×2×…×10 = " + product);
     }
 }
 

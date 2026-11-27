@@ -22,7 +22,7 @@ package com.heima.ch02;
 public class MemoryStorageRule {
     public static void main(String[] args) {
         // 二进制字面量：0b开头
-        int a = 0b110100;    // 十进制的10
+        int a = 0b110100;    // 二进制 110100 = 十进制 52
         System.out.println(a);
         // 八进制字面量：0开头
         int b = 0101;      // 1*64 + 0*8 + 1 = 65
@@ -37,18 +37,19 @@ public class MemoryStorageRule {
         // 无论用什么进制书写，打印出来的都是十进制结果
         System.out.println(0b1111);   // 15
 
-        int e = 0b00111100;
+        int e = 0b00111100;   // 60
         System.out.println(e);
 
-        int f = 00074;
+        int f = 00074;       // 八进制 74 = 十进制 60
         System.out.println(f);
 
-        int g = 0x3c;
+        int g = 0x3c;         // 十六进制 3c = 十进制 60
         System.out.println(g);
 
-        int h = 0b00111000;
+        int h = 0b00111000;   // 二进制 111000 = 十进制 56
         System.out.println(h);
 
+        // 184 超出 byte 范围（-128~127），强转后按补码得到 -72
         byte i = (byte) 0b10111000;
         System.out.println(i);
     }

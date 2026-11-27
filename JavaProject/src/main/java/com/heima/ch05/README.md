@@ -24,8 +24,8 @@
 1. 实现 isLeapYear(int year)，用 2024、1900、2000、2023 四组数据验证，并说明每组为什么是或不是闰年。
 2. 实现 copyArray(int[] arr)，返回内容相同但互不影响的新数组，修改副本后打印原数组证明未被改动。
 3. 实现 arrayToString(int[] arr)，输出 [1, 2, 3] 格式；再写一个重载版本 arrayToString(int[] arr, String sep) 支持自定义分隔符。
-4. 实现 getAverage(int[] arr) 返回平均分并保留两位小数，空数组时返回 0 而不是抛异常，并说明为什么用 return 提前结束。
-5. 给上述每个方法补 Javadoc 文档注释（三斜线开头的块注释），写清功能、@param、@return。
+4. 实现 getAverage(int[] arr) 返回平均分并保留两位小数（用整数运算四舍五入；BigDecimal 在第 14 章讲），空数组时返回 0 而不是抛异常，并说明为什么用 return 提前结束。
+5. 给上述每个方法补 Javadoc 文档注释（以 `/**` 开头、每行以 `*` 起头的块注释），写清功能、@param、@return。
 
 **验收清单**
 - [ ] 所有方法都是 static，main 中逐条调用并打印验证结果。

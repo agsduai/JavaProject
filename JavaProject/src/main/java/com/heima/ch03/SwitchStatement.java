@@ -25,7 +25,7 @@ public class SwitchStatement {
     public static void main(String[] args) {
         // 键盘录入星期几，输出当天安排
         Scanner sc = new Scanner(System.in);
-        System.out.println("请输入需要的操作");
+        System.out.println("请输入按键编号（1~3）：");
         int a = sc.nextInt();
         switch (a) {
             case 1:

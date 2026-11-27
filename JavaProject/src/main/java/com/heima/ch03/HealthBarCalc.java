@@ -59,15 +59,17 @@ public class HealthBarCalc {
 //            System.out.println("当前血量为" + blood + "状态良好");
 //        }
         Scanner sc = new Scanner(System.in);
+        System.out.println("请输入受到的伤害值：");
         int hurt = sc.nextInt();
-        blood  = blood - hurt;
-        if (blood <= 0){
+        blood = blood - hurt;
+        // 区间判断要闭合：<=0 / 1~30 / 31~70 / >70，逐段收窄避免端点漏判
+        if (blood <= 0) {
             System.out.println("阵亡");
-        } else if (30 > blood) {
+        } else if (blood <= 30) {
             System.out.println("残血，快撤退");
-        } else if (70 > blood && blood > 31) {
+        } else if (blood <= 70) {
             System.out.println("受伤");
-        }else {
+        } else {
             System.out.println("血量健康");
         }
 

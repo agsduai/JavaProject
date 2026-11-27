@@ -54,11 +54,12 @@ public class StreetFighter {
 
         //春丽
         String name2 = "春丽";
-        int denji = 18;
+        int level = 18;
         int hp2 = 320;
-        float jingyan  = 9765.5F;
-        boolean zudui = true;
-        System.out.println(name2 + "| 等级" + denji + "| 血量" + hp2 + "| 是否组队" + zudui);
+        float experience = 9765.5F;
+        boolean inTeam = true;
+        System.out.println(name2 + " | 等级" + level + " | 血量" + hp2 + " | 是否组队" + inTeam);
+        System.out.println("经验值：" + experience);
 
         //3
         System.out.println("隆对肯打出一记波动拳");

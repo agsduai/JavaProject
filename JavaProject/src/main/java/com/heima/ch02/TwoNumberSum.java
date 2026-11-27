@@ -48,12 +48,12 @@ public class TwoNumberSum {
 //        double sum = a+b;
 //        System.out.println(a + "+" + b + "=" + sum);
 
-        System.out.println("请录入商品单价");
-        double a = sc.nextDouble();
-        System.out.println("请录入数量");
-        int b = sc.nextInt();
-        double sum = a * b;
-        System.out.println("单价"+ a + "元，购买" + b + "件，总价" + sum +"元");
+        System.out.println("请录入商品单价（元）：");
+        double unitPrice = sc.nextDouble();
+        System.out.println("请录入数量：");
+        int count = sc.nextInt();
+        double total = unitPrice * count;
+        System.out.println("单价" + unitPrice + "元，购买" + count + "件，总价" + total + "元");
     }
 }
 

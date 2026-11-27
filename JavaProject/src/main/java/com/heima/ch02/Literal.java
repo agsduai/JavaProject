@@ -36,7 +36,7 @@ public class Literal {
         System.out.println("");
 
 
-        System.out.println("`他说：\"学习Java难吗？不难!\"`");
+        System.out.println("他说：\"学习Java难吗？不难!\"");
 
     }
 }

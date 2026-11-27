@@ -12,7 +12,7 @@
  *   - 注册：`WebMvcConfigurer#addInterceptors`，`addPathPatterns("/**")` + `excludePathPatterns("/login", "/register", "/error")`。
  *   - 鉴权上下文：`preHandle` 里验 token -> 解析出 userId/role -> 放进 `ThreadLocal`（或 `RequestContextHolder`）-> `afterCompletion` 里 `remove()`。
  *   - 与 26-04 的注解切面配合：拦截器负责"认证"（你是谁），切面负责"授权"（你能不能做这件事）。
- *   - 常见坑：拦截器里抛异常不会走 `@RestControllerAdvice` 的 `@ExceptionHandler`（因为发生在 Handler 之前），要么直接写响应，要么交给 `HandlerExceptionResolver`。
+ *   - 常见坑：**Filter** 里抛异常不会走 `@RestControllerAdvice`（Filter 在 DispatcherServlet 之前，不在 Spring MVC 的处理链里）；而拦截器 `preHandle` 抛出的异常仍会经 `HandlerExceptionResolver` 交给 `@ExceptionHandler`，不要把它和 Filter 混淆。
  *   - 静态资源与 `OPTIONS` 预检请求要放行，否则前端跨域请求全挂。
  *   - 易错：`ThreadLocal` 没清理导致内存泄漏与串数据；`excludePathPatterns` 写了 `/login` 但实际路径是 `/api/login`。
  * ============================================================
@@ -180,7 +180,7 @@ public class AuthInterceptor {
  * ============================================================
  * 课后练习题（无参考答案）
  * ------------------------------------------------------------
- * 1. 为什么拦截器里抛出的异常不会被 `@RestControllerAdvice` 捕获？给出两种处理办法。
+ * 1. 为什么 Filter 里抛出的异常不会被 `@RestControllerAdvice` 捕获？如果要在 Filter 里统一返回 JSON 错误体，应该怎么写？
  * 2. `preHandle` 返回 `false` 和抛异常有什么区别？分别适合什么场景。
  * 3. 前后端分离项目里 `OPTIONS` 预检请求为什么必须放行？不放行会看到什么现象。
  * ============================================================

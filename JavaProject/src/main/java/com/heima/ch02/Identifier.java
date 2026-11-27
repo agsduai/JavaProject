@@ -35,15 +35,20 @@ public class Identifier {
         // int class = 2;      // 不能是关键字
         // int stu-name = 3;   // 不能包含减号
         System.out.println(studentScore + " " + maxPrice + " " + userIsLogin);
+        // 合法但不规范：下划线命名能编译，但 Java 约定变量用小驼峰
         System.out.println(student_score + " " + xueShengNianLing);
 
-
+        // 练习2：按驼峰规范为四个场景起名、赋值并输出
         int studentGrades = 260;
         int totalOrderAmount = 980;
         int currentGameLevelCount = 18;
-        boolean whetherTheUserIsLoggedIn  = true;
+        boolean isUserLoggedIn = true;
+        System.out.println(studentGrades + " " + totalOrderAmount + " "
+                + currentGameLevelCount + " " + isUserLoggedIn);
 
-        int MaxScore = 90;
+        // 练习3：语法合法但不符合规范（局部变量也应用小驼峰），改为 maxScore
+        int maxScore = 90;
+        System.out.println(maxScore);
     }
 }
 

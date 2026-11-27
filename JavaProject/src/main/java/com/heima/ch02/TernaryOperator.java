@@ -34,12 +34,19 @@ public class TernaryOperator {
         // 判断奇偶：余数为0是偶数
         System.out.println(a % 2 == 0 ? "偶数" : "奇数");
         Scanner sc = new Scanner(System.in);
-        System.out.println("请输入第一个数");
-        int c = sc.nextInt();
-        System.out.println("请输入第二个数");
-        int d = sc.nextInt();
-        int x = c > d ? c : d;
-        System.out.println(x);
+        System.out.println("请输入第一个整数：");
+        int first = sc.nextInt();
+        System.out.println("请输入第二个整数：");
+        int second = sc.nextInt();
+        System.out.println("较大值：" + (first > second ? first : second));
+
+        // 练习3：嵌套三元求三个数的最大值
+        System.out.println("请输入第三个整数：");
+        int third = sc.nextInt();
+        int maxOfThree = (first > second ? first : second) > third
+                ? (first > second ? first : second) : third;
+        System.out.println("三个数中的最大值：" + maxOfThree);
+        System.out.println(first % 2 == 0 ? "第一个数是偶数" : "第一个数是奇数");
 
     }
 }

@@ -20,10 +20,10 @@ package com.heima.ch02;
 public class BmiCalculator {
     public static void main(String[] args) {
         // 定义身高（米）与体重（公斤），必须用小数类型
-        double height = 170;
-        // BMI = 体重 / 身高的平方，注意给乘法加小括号
-        double bmi = 24.2;
-        double weight = Math.sqrt(bmi * height);
+        double height = 1.82;
+        double weight = 68.4;
+        // BMI = 体重 / (身高 × 身高)，注意给乘法加小括号
+        double bmi = weight / (height * height);
 
         // 拼接输出结果
         System.out.println("身高：" + height + "米");

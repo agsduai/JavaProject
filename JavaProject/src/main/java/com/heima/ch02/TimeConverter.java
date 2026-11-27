@@ -24,6 +24,7 @@ public class TimeConverter {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         // 总秒数
+        System.out.println("请输入总秒数：");
         int totalSeconds = sc.nextInt();
         // 小时：整除3600
         int hour = totalSeconds / 3600;

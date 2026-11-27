@@ -49,9 +49,9 @@ public class Variable {
         System.out.println("b" + b);
 
 //       电影票 45 元一张，用变量保存票价和购买张数 4，计算应付总金额，输出"购买4张电影票，应付XXX元"。
-        int p = 45;
-        int g = 4;
-        System.out.println("购买4张电影票，应付"+ p * g +"元");
+        int price = 45;
+        int count = 4;
+        System.out.println("购买" + count + "张电影票，应付" + price * count + "元");
     }
 }
 

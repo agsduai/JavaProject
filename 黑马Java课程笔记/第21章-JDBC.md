@@ -69,7 +69,7 @@ public class JdbcQuickStart {
 
 **课后练习**
 1. 在本地 MySQL 中建好 `heima_db` 库和 `student` 表，用 JDBC 连接并打印表里所有记录的姓名。
-2. 把连接地址中的 `serverTimezone` 去掉再运行，观察报错信息并解释原因。
+2. 把连接地址中的 `serverTimezone` 去掉再运行，记录你的驱动版本与实际现象（Connector/J 8.0.23+ 通常能自动协商时区、不报错；较老版本可能抛 `The server time zone value ... is unrecognized`），并说明 `serverTimezone` 在解决什么问题。
 3. 画出 JDBC 六步流程图，标注每一步用到的核心类。
 
 ### 21-02 Statement执行DDL与DML

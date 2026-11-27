@@ -26,19 +26,21 @@ public class BmiInput {
         // 录入身高（单位：米）
 //        System.out.println("请输入您的身高（米）：");
 //        double height = sc.nextDouble();
-        System.out.println("请输入您的身高(cm)");
-        double height = sc.nextDouble();
-        height  = height / 100;
+        System.out.println("请输入您的身高(cm)：");
+        double heightCm = sc.nextDouble();
+        // 厘米换算成米，公式统一用米
+        double height = heightCm / 100;
         // 录入体重（单位：公斤）
         System.out.println("请输入您的体重（公斤）：");
         double weight = sc.nextDouble();
         // 计算BMI：体重除以身高的平方
         double bmi = weight / (height * height);
-        //计算标准体重
-        double bbmi = height * height * 22;
-        // 输出结果
-        System.out.println("身高" + height + "米、体重" + weight + "公斤的BMI指数为：" + bmi);
-        System.out.println(bbmi);
+        // 标准体重 = 身高 × 身高 × 22
+        double standardWeight = height * height * 22;
+        // BMI 保留两位小数：整数运算四舍五入，不依赖还没学的格式化 API
+        double bmi2 = (int) (bmi * 100 + 0.5) / 100.0;
+        System.out.println("身高" + heightCm + "cm，体重" + weight + "kg，BMI为" + bmi2);
+        System.out.println("标准体重：" + standardWeight + "公斤");
     }
 }
 

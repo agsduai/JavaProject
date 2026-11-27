@@ -47,11 +47,11 @@ public class NumberSplit {
 //        int shi = num / 10 % 10;
 //        int bai = num / 100;
 //        System.out.println(ge+" "+shi+" "+bai);
-        System.out.println("请输入；要计算的5个数字");
+        System.out.println("请输入一个五位数：");
         int num = sc.nextInt();
-        int ge = num % 10;
-        int should = num / 10000;
-        System.out.println(ge + should);
+        int ge = num % 10;              // 个位
+        int firstDigit = num / 10000;   // 万位（首位）
+        System.out.println(firstDigit + " + " + ge + " = " + (firstDigit + ge));
 
     }
 }

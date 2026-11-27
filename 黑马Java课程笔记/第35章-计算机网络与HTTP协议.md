@@ -15,7 +15,7 @@
 - **一次 HTTP 请求的真实路径**：应用层组报文 → TCP 分段 → IP 打包 → 网卡发帧 → 交换机/路由器逐跳转发 → 目的主机逐层解封装 → 交给 80/443 端口的进程。
 - **常见误解**：以为「HTTP 是应用层所以跟 TCP 无关」——HTTP/1.1 的队头阻塞、HTTP/2 的多路复用、HTTP/3 换 QUIC，全都是传输层特性在决定应用层表现。
 - 易错点：把 MTU 和 MSS 混为一谈（差 40 B）；以为分片是 TCP 干的（是 IP 干的）；用 `ping -f` 打不分片包来探测 MTU 时忘了 IPv4 头也可能带选项。
-- 关联：承接第18章 网络编程；为第24章 SpringBoot、第29章 微服务、第37章 Docker、第64章 开放平台、第65章 IM、第75章 GraphQL铺路。
+- 关联：承接第18章 网络编程；为第37章 Docker、第64章 开放平台、第65章 IM、第75章 GraphQL铺路。
 
 **示例代码**
 ```java
@@ -2322,7 +2322,7 @@ public class RequestJourney {
 
 **呼应**
 
-HTTP/TCP 是 Web、微服务、开放平台、IM 与 GraphQL 的共同协议底座。
+HTTP/TCP 是开放平台、IM 与 GraphQL 的共同协议底座。
 
 **任务**
 1. 手写 DNS 解析流程模拟：本地缓存 → hosts → 递归查询，打印每一跳的耗时与结果，说明 TTL 的作用。
@@ -2338,5 +2338,5 @@ HTTP/TCP 是 Web、微服务、开放平台、IM 与 GraphQL 的共同协议底�
 
 ## 本章关联
 - 承接自：第18章 网络编程
-- 铺垫：第24章 SpringBoot、第29章 微服务、第37章 Docker、第64章 开放平台、第65章 IM、第75章 GraphQL
-- 呼应：HTTP/TCP 是 Web、微服务、开放平台、IM 与 GraphQL 的共同协议底座。
+- 铺垫：第37章 Docker、第64章 开放平台、第65章 IM、第75章 GraphQL
+- 呼应：HTTP/TCP 是开放平台、IM 与 GraphQL 的共同协议底座。

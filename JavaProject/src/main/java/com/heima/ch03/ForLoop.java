@@ -41,11 +41,12 @@ public class ForLoop {
             sum = i * i;
             System.out.println(sum);
         }*/
-        int re=1;
-        for (int a =1; a <=10; a++){
-            re *= a;
-            System.out.println("1~10的乘积是："+re);
+        int product = 1;
+        for (int i = 1; i <= 10; i++) {
+            product *= i;
         }
+        // 题目要求输出最终结果：循环内打印的是中间结果
+        System.out.println("1~10的乘积是：" + product);
     }
 }
 
