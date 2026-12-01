@@ -1,4 +1,4 @@
-# 毕业实操题 / 业务系统篇_第73-92章（com.heima.practice.business）
+# 毕业实操题 / 业务系统篇_第73-94章（com.heima.practice.business）
 
 `package com.heima.practice.business`
 
@@ -24,5 +24,7 @@
 | 实操 90-01 | 多币种换算与精度 | [MultiCurrencyConvert.java](MultiCurrencyConvert.java) |
 | 实操 91-01 | 漏斗分析与留存 Cohort | [FunnelRetentionAnalyzer.java](FunnelRetentionAnalyzer.java) |
 | 实操 92-01 | 标签倒排索引与人群圈选 | [TagInvertedIndex.java](TagInvertedIndex.java) |
+| 实操 93-01 | 商品详情文档建模与游标评价 | [DocumentStoreModeling.java](DocumentStoreModeling.java) |
+| 实操 94-01 | 行为事件列存查询平台 | [ColumnarAnalyticsPlatform.java](ColumnarAnalyticsPlatform.java) |
 
 > 练习题在每课文件末尾的注释块中，无参考答案。

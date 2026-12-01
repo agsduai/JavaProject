@@ -1,8 +1,8 @@
 # JavaProject（黑马 2026 版 AI+Java 课程配套工程）
 
 > 课程来源：B站 BV1TJxCzSEEZ《黑马程序员2026版AI+Java零基础全套视频课程》
-> 共 977 课（一课一个 `.java`），另含 156 个实操题文件。
-> 官方视频到第 14 章结束，`ch15`~`ch92` 为按同一格式补充的扩展章节。
+> 共 1004 课（一课一个 `.java`），另含 158 个实操题文件。
+> 官方视频到第 14 章结束，`ch15`~`ch94` 为按同一格式补充的扩展章节。
 > 全部遵循 Java 命名规范：包名全小写点分隔，类名大驼峰。
 
 ## 每章的练习在哪
@@ -107,6 +107,8 @@ src/main/java/com/heima/
 ├── ch90/  (11 课)
 ├── ch91/  (11 课)
 ├── ch92/  (11 课)
+├── ch93/  (11 课)
+├── ch94/  (11 课)
 └── practice/
     ├── basic/  (11 题)  ← 基础篇_第02-05章
     ├── advanced/  (10 题)  ← 进阶篇_第06-10章
@@ -123,12 +125,12 @@ src/main/java/com/heima/
     ├── deepdive/  (14 题)  ← 深度篇_第30-36章
     ├── midexam/  (3 题)  ← 第15-36章综合卷
     ├── enterprise/  (20 题)  ← 企业平台篇_第53-72章
-    └── business/  (20 题)  ← 业务系统篇_第73-92章
+    └── business/  (22 题)  ← 业务系统篇_第73-94章
 ```
 
 ## 命名规范
 
-- 包名：`com.heima.ch02` … `com.heima.ch92`，实操题 `com.heima.practice.basic` 等，全小写、点分隔；
+- 包名：`com.heima.ch02` … `com.heima.ch94`，实操题 `com.heima.practice.basic` 等，全小写、点分隔；
 - 类名：英文大驼峰，如 `Literal`、`BmiCalculator`、`LibraryManagementSystem`；
 - 辅助类：`入口类名 + 原类名`，如 `InheritanceIntroAnimal`，保证同包内不重名；
 - 方法/变量：小驼峰，如 `main`、`studentScore`；常量：全大写下划线。

@@ -197,7 +197,7 @@ def apply_form3_md(path, echo):
 
 def main():
     report = []
-    for ch in range(15, 93):
+    for ch in range(15, 95):
         entry = REFMAP[ch]
         up_text = fmt_up(entry["up"])
         down_text = fmt_down(entry["down"])
@@ -233,14 +233,14 @@ def main():
         if actions:
             total += len(actions)
         print(f"ch{ch:02d} 首={first:<28} 末={last:<28} 动作={','.join(actions) or '-'}")
-    print(f"\n共 {total} 处插入（78 章 × 最多 7 处）。")
+    print(f"\n共 {total} 处插入（80 章 × 最多 7 处）。")
 
     # 自检：REFMAP 必须覆盖 78 章
-    missing = [n for n in range(15, 93) if n not in REFMAP]
+    missing = [n for n in range(15, 95) if n not in REFMAP]
     if missing:
         print(f"[警告] REFMAP 缺少章节: {missing}")
     else:
-        print("自检：REFMAP 覆盖 ch15~ch92 共 78 章 [OK]")
+        print("自检：REFMAP 覆盖 ch15~ch94 共 80 章 [OK]")
 
 
 if __name__ == "__main__":
